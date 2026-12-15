@@ -394,7 +394,7 @@
     "ft_fabric": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<div class=\"ft-editorial ft-editorial-wrap\">\n  <div class=\"ft-editorial-media\"></div>\n  <div class=\"ft-editorial-copy\">\n    <span class=\"ft-eyebrow\">The fabric</span>\n    <h2>Airlume cotton, side-seamed,<br>made to be a favourite by the third wash.</h2>\n    <p>100% combed and ring-spun Airlume cotton, side-seamed so the shape holds\n    instead of twisting. The verse is printed small on the left chest — you'll\n    know it's there, and that's rather the point.</p>\n    <p><a class=\"ft-link\" href=\"/pages/quality\">How we make it &rarr;</a></p>\n  </div>\n</div>",
+        "custom_liquid": "<div class=\"ft-editorial ft-editorial-wrap\">\n  <div class=\"ft-editorial-media\"></div>\n  <div class=\"ft-editorial-copy\">\n    <span class=\"ft-eyebrow\">The fabric</span>\n    <h2>Airlume cotton, side-seamed,<br>made to be a favourite by the third wash.</h2>\n    <p>100% combed and ring-spun Airlume cotton, side-seamed so the shape holds\n    instead of twisting. The verse is printed clean and simple on the chest. You'll\n    know it's there, and that's rather the point.</p>\n    <p><a class=\"ft-link\" href=\"/pages/quality\">How we make it &rarr;</a></p>\n  </div>\n</div>",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
