@@ -1,5 +1,5 @@
 // Rebuilds the main menu to match the FlockThreads Store design spec:
-// Men | Women | Unisex | Better Together | Churches | Design Yours
+// Men | Women | Unisex | Better Together | Christmas | Churches | Design Yours
 import { gql } from "./lib/shopify.js";
 
 const ITEMS = [
@@ -7,6 +7,7 @@ const ITEMS = [
   { title: "Women",    type: "COLLECTION", handle: "women" },
   { title: "Unisex",   type: "COLLECTION", handle: "faith" },
   { title: "Better Together", type: "COLLECTION", handle: "better-together" },
+  { title: "Christmas", type: "COLLECTION", handle: "holiday" },
   { title: "Churches", type: "PAGE",       handle: "for-churches" },
   { title: "Design Yours", type: "PAGE",  handle: "design-yours" },
 ];

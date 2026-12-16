@@ -123,7 +123,7 @@ if (!productId) {
 <li><strong>Kids and youth leggings:</strong> soft, stretchy polyester-elastane with an elastic waist.</li>
 <li><strong>Baby bodysuit:</strong> 100% cotton jersey with a plaid heart, lap shoulders and a three-snap closure.</li>
 </ul>
-<p>Every piece is printed to order in the USA just for your family. <strong>Order by December 9</strong> for delivery before Christmas with standard shipping.</p>`,
+<p>Every piece is printed to order in the USA just for your family. <strong>Heads up:</strong> orders placed now will likely arrive after Christmas (most arrive in 1 to 2 weeks). They're perfect for New Year's, family photos and cozy winter nights.</p>`,
     productOptions: [
       { name: "Piece", values: PIECES.map((p) => ({ name: p.name })) },
       { name: "Size", values: sizes.map((name) => ({ name: String(name) })) },
