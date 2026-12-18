@@ -402,7 +402,7 @@
     "ft_churches": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<div class=\"ft-churches ft-churches-wrap\">\n  <div class=\"ft-churches-copy\">\n    <span class=\"ft-eyebrow\">For churches</span>\n    <h2>Outfit the whole team, or print<br>your own design on our blanks.</h2>\n    <p>Tiered pricing from 24 pieces, one leader pays, and a size-run picker built\n    for a volunteer list rather than a shopping cart.</p>\n    <p class=\"ft-btnrow\">\n      <a class=\"ft-btn ft-btn--dark\" href=\"/pages/for-churches\">Church pricing</a>\n      <a class=\"ft-btn ft-btn--ghost\" href=\"/pages/for-churches#custom\">Custom printing</a>\n    </p>\n  </div>\n  <div class=\"ft-churches-media\"></div>\n</div>",
+        "custom_liquid": "<div class=\"ft-churches ft-churches-wrap\">\n  <div class=\"ft-churches-copy\">\n    <span class=\"ft-eyebrow\">For churches</span>\n    <h2>Outfit the whole team<br>in shirts they&rsquo;ll keep wearing.</h2>\n    <p>$17 a shirt with your church&rsquo;s name, 12-shirt minimum, and a free proof\n    before anything prints.</p>\n    <p class=\"ft-btnrow\">\n      <a class=\"ft-btn ft-btn--dark\" href=\"/pages/for-churches\">Church pricing</a>\n      <a class=\"ft-btn ft-btn--ghost\" href=\"/pages/for-churches#custom\">Custom printing</a>\n    </p>\n  </div>\n  <div class=\"ft-churches-media\"></div>\n</div>",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
