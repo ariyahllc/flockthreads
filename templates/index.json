@@ -42,8 +42,8 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop the collection",
-            "link": "shopify://collections/all",
+            "label": "Shop Christmas plaid",
+            "link": "shopify://collections/holiday",
             "open_in_new_tab": false,
             "style_class": "button-custom",
             "custom_button_background": "rgba(0,0,0,0)",
@@ -657,7 +657,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<p>Thanksgiving &amp; Christmas</p><h3>The Holiday Shop</h3>",
+                "text": "<p>Christmas &amp; New Year's</p><h3>Matching family plaid</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -844,9 +844,9 @@
   },
   "order": [
     "hero_jVaWmY",
+    "pl_holiday",
     "pl_bestsellers",
     "pl_couples",
-    "pl_holiday",
     "ft_fitstrip",
     "ft_fabric",
     "ft_story",
