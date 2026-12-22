@@ -1,6 +1,24 @@
 
 
 {% liquid
+  # Seasonal hero (snippets/ft-season.liquid) for the homepage hero only; theme setting is the everyday photo
+  assign ft_img = section.settings.image_1
+  assign ft_img_m = section.settings.image_1_mobile
+  if section.id contains 'hero_jVaWmY'
+    capture ft_h
+      render 'ft-season', get: 'hero'
+    endcapture
+    capture ft_hm
+      render 'ft-season', get: 'hero_mobile'
+    endcapture
+    if ft_h != blank and images[ft_h] != blank
+      assign ft_img = images[ft_h]
+    endif
+    if ft_hm != blank and images[ft_hm] != blank
+      assign ft_img_m = images[ft_hm]
+    endif
+  endif
+
   assign media_count = 0
   assign media_count_mobile = 0
   assign fallback_to_desktop = false
@@ -14,8 +32,8 @@
   # Desktop media checks
   # For each media slot, check if the media is not blank and the media type matches the slot
   # Need to check both (1) media picker is not blank AND (2) section.setting.media_type because user can toggle between different media types to display, but choosing "Image" doesn't clear a saved "Video" in the theme editor.
-  # The alternate setting (section.settings.image_1 when "Video" is selected) is only visually hidden in theme editor.
-  if section.settings.image_1 != blank and section.settings.media_type_1 == 'image'
+  # The alternate setting (ft_img when "Video" is selected) is only visually hidden in theme editor.
+  if ft_img != blank and section.settings.media_type_1 == 'image'
     assign media_1 = 'image'
     assign media_count = media_count | plus: 1
   endif
@@ -35,7 +53,7 @@
   if section.settings.custom_mobile_media
     # Mobile media checks
     # For each media slot, check if the media is not blank and the media type matches the slot
-    if section.settings.image_1_mobile != blank and section.settings.media_type_1_mobile == 'image'
+    if ft_img_m != blank and section.settings.media_type_1_mobile == 'image'
       assign media_1_mobile = 'image'
       assign media_count_mobile = media_count_mobile | plus: 1
     endif
@@ -125,21 +143,21 @@
         media="(max-width: 749px)"
         srcset="
           {%-  for mobile_width in mobile_widths_array -%}
-            {{ section.settings.image_1_mobile | image_url: width: mobile_width }} {{ mobile_width }}w{% unless forloop.last %},{% endunless %}
+            {{ ft_img_m | image_url: width: mobile_width }} {{ mobile_width }}w{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         "
         sizes="{{ sizes_mobile }}"
-        width="{{ section.settings.image_1_mobile.width }}"
-        height="{{ section.settings.image_1_mobile.height }}"
+        width="{{ ft_img_m.width }}"
+        height="{{ ft_img_m.height }}"
       >
       {{
-        section.settings.image_1
+        ft_img
         | image_url: width: 3840
         | image_tag:
-          width: section.settings.image_1.width,
+          width: ft_img.width,
           widths: widths,
-          height: section.settings.image_1.height,
-          alt: section.settings.image_1.alt,
+          height: ft_img.height,
+          alt: ft_img.alt,
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -149,13 +167,13 @@
   {%- elsif media_1 == 'image' -%}
     <div class="{{ media_wrapper_desktop_class }}">
       {{
-        section.settings.image_1
+        ft_img
         | image_url: width: 3840
         | image_tag:
-          width: section.settings.image_1.width,
+          width: ft_img.width,
           widths: widths,
-          height: section.settings.image_1.height,
-          alt: section.settings.image_1.alt,
+          height: ft_img.height,
+          alt: ft_img.alt,
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -185,13 +203,13 @@
     {%- if media_1_mobile == 'image' and media_1 != 'image' -%}
       <div class="{{ media_wrapper_mobile_class }}">
         {{
-          section.settings.image_1_mobile
+          ft_img_m
           | image_url: width: 1600
           | image_tag:
-            width: section.settings.image_1_mobile.width,
+            width: ft_img_m.width,
             widths: mobile_widths,
-            height: section.settings.image_1_mobile.height,
-            alt: section.settings.image_1_mobile.alt,
+            height: ft_img_m.height,
+            alt: ft_img_m.alt,
             class: 'hero__media',
             sizes: sizes_mobile,
             fetchpriority: fetch_priority,
@@ -334,12 +352,12 @@
 {% capture media_blurred %}
   {% if media_1 == 'image' %}
     {{
-      section.settings.image_1
+      ft_img
       | image_url: width: 3840
       | image_tag:
-        width: section.settings.image_1.width,
+        width: ft_img.width,
         widths: widths,
-        height: section.settings.image_1.height,
+        height: ft_img.height,
         alt: '',
         class: 'hero__media',
         sizes: sizes
@@ -372,11 +390,11 @@
   {% if section.settings.stack_media_on_mobile == false %}
     {% if section.settings.custom_mobile_media == true and fallback_to_desktop == false %}
       {% if media_1_mobile == 'image' %}
-        {{ section.settings.image_1_mobile
+        {{ ft_img_m
           | image_url: width: 1600
-          | image_tag: width: section.settings.image_1_mobile.width,
+          | image_tag: width: ft_img_m.width,
             widths: mobile_widths,
-            height: section.settings.image_1_mobile.height,
+            height: ft_img_m.height,
             alt: '',
             class: 'hero__media',
             sizes: sizes_mobile
@@ -409,11 +427,11 @@
             sizes: sizes_mobile
         }}
       {% elsif media_1_mobile == 'image' %}
-        {{ section.settings.image_1_mobile
+        {{ ft_img_m
           | image_url: width: 1600
-          | image_tag: width: section.settings.image_1_mobile.width,
+          | image_tag: width: ft_img_m.width,
             widths: mobile_widths,
-            height: section.settings.image_1_mobile.height,
+            height: ft_img_m.height,
             alt: '',
             class: 'hero__media',
             sizes: sizes_mobile
@@ -432,11 +450,11 @@
               sizes: sizes
             }}
         {% elsif media_1 == 'image' %}
-          {{ section.settings.image_1
+          {{ ft_img
             | image_url: width: 1600
-            | image_tag: width: section.settings.image_1.width,
+            | image_tag: width: ft_img.width,
               widths: widths,
-              height: section.settings.image_1.height,
+              height: ft_img.height,
               alt: '',
               class: 'hero__media',
               sizes: sizes
@@ -521,7 +539,7 @@
     {%- endif -%}
     <div
       class="hero__media-grid"
-      style="--hero-media-count: {{ media_count }};--hero-media-count-mobile: {{ media_count_mobile }};{%- if section.settings.image_1 != blank -%} --hero-media-aspect-ratio: {{ section.settings.image_1.aspect_ratio }};{% endif %}"
+      style="--hero-media-count: {{ media_count }};--hero-media-count-mobile: {{ media_count_mobile }};{%- if ft_img != blank -%} --hero-media-aspect-ratio: {{ ft_img.aspect_ratio }};{% endif %}"
       data-testid="hero-media-wrapper"
     >
       {% liquid

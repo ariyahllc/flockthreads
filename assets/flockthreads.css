@@ -12,7 +12,7 @@
   --ft-vintage:#F1EDE4;
   --ft-surface:#E7E0D3;
   --ft-olive:#5F6650;
-  --ft-banner:#B3262E; /* seasonal announcement bar: Christmas red; back to var(--ft-olive) after Jan 6 */
+  --ft-banner:var(--ft-olive); /* everyday banner; seasons override it from snippets/ft-season.liquid */
   --ft-pink:#E3C5C2;
   --ft-charcoal:#2B2B2B;
   --ft-muted:#8A8375;

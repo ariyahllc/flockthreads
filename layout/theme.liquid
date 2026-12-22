@@ -6,11 +6,14 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
-    {%- if settings.favicon != blank -%}
+    {%- capture ft_fav -%}{% render 'ft-season', get: 'favicon' %}{%- endcapture -%}
+    {%- assign ft_fav_img = settings.favicon -%}
+    {%- if ft_fav != blank and images[ft_fav] != blank -%}{%- assign ft_fav_img = images[ft_fav] -%}{%- endif -%}
+    {%- if ft_fav_img != blank -%}
       <link
         rel="icon"
         type="image/png"
-        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+        href="{{ ft_fav_img | image_url: width: 32, height: 32 }}"
       >
     {%- endif -%}
 
@@ -65,6 +68,8 @@
     {% endif %}
 
     {{ content_for_header }}
+    {%- capture ft_banner -%}{% render 'ft-season', get: 'banner_color' %}{%- endcapture -%}
+    {%- if ft_banner != blank -%}<style>:root{--ft-banner:{{ ft_banner }};}</style>{%- endif -%}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">

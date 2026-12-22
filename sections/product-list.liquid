@@ -1,3 +1,8 @@
+{%- assign ft_show = 'yes' -%}
+{%- if section.id contains 'pl_holiday' -%}
+  {%- capture ft_show -%}{% render 'ft-season', get: 'show_holiday' %}{%- endcapture -%}
+{%- endif -%}
+{%- if ft_show != blank -%}
 
 
 {% liquid
@@ -85,6 +90,8 @@
     {%- content_for 'blocks' -%}
   </div>
 </div>
+
+{%- endif -%}
 
 {% schema %}
 {

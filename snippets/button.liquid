@@ -3,6 +3,7 @@
 
   @param {string} link - link to render
   @param {object} [block] - The block
+  @param {string} [label] - overrides the block's label (seasonal hero button)
 
   @example
   {% render 'button', link: '/collections/all' %}
@@ -30,5 +31,5 @@
   {%- endif -%}
   {{ block.shopify_attributes }}
 >
-  {{ block_settings.label }}
+  {{ label | default: block_settings.label }}
 </a>

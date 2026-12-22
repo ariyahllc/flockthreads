@@ -1,0 +1,65 @@
+{%- doc -%}
+  FlockThreads seasons, picked by date in the shop's time zone. Prints one value for the current season,
+  or nothing, so the theme setting (the everyday look) is used.
+  Seasons: thanksgiving Nov 1-30, christmas Dec 1 - Jan 6, everyday the rest of the year.
+  To add a season (Easter): add a date range below and its values; the images must be in Shopify Files.
+
+  @param {string} get - name | favicon | banner_color | banner_text | hero | hero_mobile | button_label | button_link | show_holiday
+
+  @example
+  {%- capture fav -%}{% render 'ft-season', get: 'favicon' %}{%- endcapture -%}
+{%- enddoc -%}
+{%- liquid
+  assign md = 'now' | date: '%m%d' | plus: 0
+  assign season = 'everyday'
+  if md >= 1201 or md <= 106
+    assign season = 'christmas'
+  elsif md >= 1101
+    assign season = 'thanksgiving'
+  endif
+
+  case season
+    when 'christmas'
+      case get
+        when 'name'
+          echo season
+        when 'favicon'
+          echo 'flockthreads-favicon-christmas-512.png'
+        when 'banner_color'
+          echo '#B3262E'
+        when 'banner_text'
+          if md >= 1201 and md <= 1225
+            echo 'Matching family Christmas plaid  ·  Free shipping over $75'
+          else
+            echo "Matching family plaid for New Year's  ·  Free shipping over $75"
+          endif
+        when 'hero'
+          echo 'flockthreads-hero-christmas-family-2400x1149.jpg'
+        when 'hero_mobile'
+          echo 'flockthreads-hero-christmas-family-phone-1080x1920.jpg'
+        when 'button_label'
+          echo 'Shop Christmas plaid'
+        when 'button_link'
+          echo '/collections/holiday'
+        when 'show_holiday'
+          echo 'yes'
+      endcase
+    when 'thanksgiving'
+      case get
+        when 'name'
+          echo season
+        when 'favicon'
+          echo 'flockthreads-favicon-orange-512.png'
+        when 'hero'
+          echo 'flockthreads-hero-thanksgiving-2400x1300.jpg'
+        when 'hero_mobile'
+          echo 'flockthreads-hero-thanksgiving-phone-1080x1717.jpg'
+        when 'show_holiday'
+          echo 'yes'
+      endcase
+    else
+      if get == 'name'
+        echo season
+      endif
+  endcase
+-%}
