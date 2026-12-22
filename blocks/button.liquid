@@ -2,7 +2,7 @@
 {%- liquid
   assign ft_link = block.settings.link
   assign ft_label = blank
-  if block.id == 'button_H9gpTf'
+  if block.id contains 'button_H9gpTf'
     capture ft_l
       render 'ft-season', get: 'button_link'
     endcapture
