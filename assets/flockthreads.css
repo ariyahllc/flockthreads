@@ -12,6 +12,7 @@
   --ft-vintage:#F1EDE4;
   --ft-surface:#E7E0D3;
   --ft-olive:#5F6650;
+  --ft-banner:#B3262E; /* seasonal announcement bar: Christmas red; back to var(--ft-olive) after Jan 6 */
   --ft-pink:#E3C5C2;
   --ft-charcoal:#2B2B2B;
   --ft-muted:#8A8375;
@@ -56,7 +57,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--ft-serif);font-weight:400;letter-spacing:-.0
 
 /* ---------- Announcement bar: olive, letterspaced caps ---------- */
 .announcement-bar, .header-announcements, [class*="announcement"]{
-  background:var(--ft-olive)!important;
+  background:var(--ft-banner)!important;
   color:var(--ft-vintage)!important;
 }
 .announcement-bar *, .header-announcements *, [class*="announcement"] *{
