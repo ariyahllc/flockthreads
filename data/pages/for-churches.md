@@ -21,4 +21,4 @@ Running a fundraiser? We can add a set amount per shirt that goes straight back 
 
 ## Start an order
 
-Email us at hello@flockthreads.com with your design idea, rough quantity, and event date. We'll send a mockup and a quote — usually same day.
+Email us at contact@flockthreads.com with your design idea, rough quantity, and event date. We'll send a mockup and a quote — usually same day.
