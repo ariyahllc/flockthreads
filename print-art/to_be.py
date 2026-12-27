@@ -2,7 +2,7 @@
 Run: python print-art/to_be.py [font]   ->  print-ready/dad-to-be.png, mom-to-be.png (300 dpi, transparent)
      python print-art/to_be.py sheet    ->  output/to-be-fonts.jpg (font comparison)
 """
-import os, sys
+import math, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,11 +18,18 @@ REF = "PSALM 127:3"
 W = 2700                  # 9 in at 300 dpi
 
 
-def heart(d, cx, cy, s, fill):
-    r = s // 4
-    d.ellipse([cx - 2 * r, cy - r, cx, cy + r], fill=fill)
-    d.ellipse([cx, cy - r, cx + 2 * r, cy + r], fill=fill)
-    d.polygon([(cx - 2 * r + 2, cy + r // 3), (cx + 2 * r - 2, cy + r // 3), (cx, cy + 2 * r + r // 2)], fill=fill)
+def heart(img, cx, cy, s, fill):
+    """One smooth heart, drawn at 4x and scaled down. Same box as before: 4r wide, 3.5r high."""
+    r, k = s // 4, 4
+    w, h = 4 * r, r * 7 // 2
+    pts = []
+    for i in range(720):
+        t = math.radians(i / 2)
+        pts.append((16 * math.sin(t) ** 3, -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))))
+    top, bottom = min(y for _, y in pts), max(y for _, y in pts)
+    mask = Image.new("L", (w * k, h * k), 0)
+    ImageDraw.Draw(mask).polygon([((x + 16) / 32 * w * k, (y - top) / (bottom - top) * h * k) for x, y in pts], fill=255)
+    img.paste(Image.new("RGBA", (w, h), fill + (255,)), (cx - 2 * r, cy - r), mask.resize((w, h), Image.LANCZOS))
 
 
 def art(word, font_key, scale=1.0):
@@ -43,7 +50,7 @@ def art(word, font_key, scale=1.0):
     tw = sb[2] - sb[0] + int(60 * scale) + hs
     x = cx - tw // 2
     d.text((x - sb[0], y - sb[1]), t, font=small, fill=INK)
-    heart(d, x + sb[2] - sb[0] + int(60 * scale) + hs // 2, y + (sb[3] - sb[1]) // 2 - hs // 6, hs, HEART)
+    heart(img, x + sb[2] - sb[0] + int(60 * scale) + hs // 2, y + (sb[3] - sb[1]) // 2 - hs // 6, hs, HEART)
     y += sb[3] - sb[1] + int(110 * scale)
     # Letter-spaced verse reference.
     rx = cx - sum(d.textlength(ch, font=ref) + 18 * scale for ch in REF) // 2
