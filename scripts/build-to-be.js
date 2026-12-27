@@ -12,7 +12,7 @@ const LIVE = process.argv.includes("--live");
 const root = new URL("../", import.meta.url);
 const MOCK = new URL("assets/to-be/", root).pathname;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const SIZES = { S: "32.99", M: "32.99", L: "32.99", XL: "32.99", "2XL": "32.99", "3XL": "34.99" };
+const SIZES = { S: "24.99", M: "24.99", L: "24.99", XL: "24.99", "2XL": "24.99", "3XL": "26.99" };
 const VERSE = `<p><strong>"Lo, children are an heritage of the LORD: and the fruit of the womb is his reward."</strong> Psalm 127:3 (KJV)</p>`;
 const CARE = `<p>Printed to order on a soft Bella+Canvas 3001 tee in white (100% Airlume combed ring-spun cotton). Relaxed unisex fit. Misprints reprinted free.</p>`;
 
