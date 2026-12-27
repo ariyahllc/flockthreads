@@ -23,7 +23,7 @@ const TEES = [
     tags: ["new", "faith", "couples", "better-together", "men", "mens", "pregnancy-announcement", "baby", "psalm-127", "gift-for-dad"],
     seo: { title: "Dad to Be Men's Christian Pregnancy Announcement Shirt", description: "Dad to Be Christian t-shirt with Psalm 127:3. Playful lettering and a little red heart on a white tee. Pairs with the Mom to Be shirt for your baby announcement." },
     body: `<p>Big news, bold letters. <strong>DAD to be</strong> in playful lettering with a little red heart, and Psalm 127:3 underneath, because this baby is a gift.</p>
-<p>Wear it for the announcement photo, the gender reveal or the hospital bag. Her shirt: <a href="/products/mom-to-be-pregnancy-announcement-tee">Mom to Be</a>.</p>`,
+<p>Wear it for the announcement photo, the gender reveal or the hospital bag. Her shirt: <a href="/products/mom-to-be-pregnancy-announcement-tee">Mom to Be</a>. <strong>Buy both and save 15%.</strong></p>`,
   },
   {
     handle: "mom-to-be-pregnancy-announcement-tee", art: "mom-to-be", partner: "dad-to-be-pregnancy-announcement-tee",
@@ -31,7 +31,7 @@ const TEES = [
     tags: ["new", "faith", "couples", "better-together", "women", "womens", "pregnancy-announcement", "baby", "psalm-127"],
     seo: { title: "Mom to Be Women's Christian Pregnancy Announcement Shirt", description: "Mom to Be Christian t-shirt with Psalm 127:3. Playful lettering and a little red heart on a white tee. Pairs with the Dad to Be shirt for your baby announcement." },
     body: `<p>Say it with a smile. <strong>MOM to be</strong> in playful lettering with a little red heart, and Psalm 127:3 underneath, a reminder of whose gift this is.</p>
-<p>Made for announcement photos, baby showers and every "you're glowing" moment. Relaxed unisex fit; size up for room as your bump grows. His shirt: <a href="/products/dad-to-be-pregnancy-announcement-tee">Dad to Be</a>.</p>`,
+<p>Made for announcement photos, baby showers and every "you're glowing" moment. Relaxed unisex fit; size up for room as your bump grows. His shirt: <a href="/products/dad-to-be-pregnancy-announcement-tee">Dad to Be</a>. <strong>Buy both and save 15%.</strong></p>`,
   },
 ];
 
