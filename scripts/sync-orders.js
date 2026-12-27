@@ -44,6 +44,9 @@ async function markSent(orderId, printfulId) {
     { m: [{ ownerId: orderId, namespace: "printful", key: "order_id", type: "single_line_text_field", value: String(printfulId) }] });
 }
 
+// Printful allows only letters, digits, dashes and underscores in external_id (max 32), so "#1002" goes as "1002".
+const externalId = (name) => name.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32);
+
 function toPrintfulOrder(o) {
   const a = o.shippingAddress;
   if (!a) throw new Error(`${o.name}: no shipping address`);
@@ -71,7 +74,7 @@ function toPrintfulOrder(o) {
     });
   }
   return {
-    external_id: o.name,
+    external_id: externalId(o.name),
     recipient: {
       name: [a.firstName, a.lastName].filter(Boolean).join(" "),
       address1: a.address1, address2: a.address2 || "",
@@ -106,10 +109,11 @@ async function writeBackTracking() {
     const ship = (po.shipments || [])[0];
     if (!ship?.tracking_number || !po.external_id) continue;
     // Find the Shopify order + its fulfillment order.
-    const d = await gql(`query($q:String!){ orders(first:1, query:$q){ nodes{ id displayFulfillmentStatus
+    const d = await gql(`query($q:String!){ orders(first:1, query:$q){ nodes{ id name displayFulfillmentStatus
       fulfillmentOrders(first:1){ nodes{ id } } } } }`, { q: `name:${po.external_id}` });
     const so = d.orders.nodes[0];
-    if (!so || so.displayFulfillmentStatus === "FULFILLED") continue;
+    // The search is loose, so make sure it is the same order before writing tracking to it.
+    if (!so || externalId(so.name) !== externalId(po.external_id) || so.displayFulfillmentStatus === "FULFILLED") continue;
     const foId = so.fulfillmentOrders.nodes[0]?.id;
     if (!foId) continue;
     await gql(`mutation($f:FulfillmentInput!){ fulfillmentCreate(fulfillment:$f){ userErrors{ field message } } }`,
